@@ -53,7 +53,7 @@ claude plugin marketplace add ./plugins/animasi-studio
 ```
 
 ### Kredit & Lisensi Pihak Ketiga
-Marketplace pribadi ini dikelola oleh **Andre Rivaldy** (`andrerevaldy@gmail.com`) dengan tetap mencantumkan seluruh kredit pembuat asli (termasuk **Lemo-Opuscar by Lemomo / LemoLab**, **anidoodle by Alex Greenshpun**, **RobMotion by Ridwan Tamami**, **Nalarka**, dan lainnya). Lihat [CREDITS.md](CREDITS.md), [NOTICE](NOTICE), dan [LICENSE](LICENSE).
+Marketplace pribadi ini dikelola oleh **andrerrp13** dengan tetap mencantumkan seluruh kredit pembuat asli (termasuk **Lemo-Opuscar by Lemomo / LemoLab**, **anidoodle by Alex Greenshpun**, **RobMotion by Ridwan Tamami**, **Nalarka**, dan lainnya). Lihat [CREDITS.md](CREDITS.md), [NOTICE](NOTICE), dan [LICENSE](LICENSE).
 
 ### 3. Pakai di Gemini, GPT, atau DeepSeek
 - **Web Chat Gratis:** salin isi [animasi-studio-free/PROMPT-PORTABEL.md](animasi-studio-free/PROMPT-PORTABEL.md).
