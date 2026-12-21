@@ -162,16 +162,20 @@ def install_system_tools(missing_tools: list[str]) -> list[str]:
             cmd = [*prefix, *SYSTEM_PKGS[t]["linux"]]
             print(f"[BOOTSTRAP_SYS] Menjalankan: {' '.join(cmd)}")
             res = subprocess.run(cmd)
-            if res.returncode != 0 or not has_system_tool(t):
+            if res.returncode != 0:
                 failed.append(t)
+            elif not has_system_tool(t):
+                print(f"[BOOTSTRAP_SYS_INFO] {SYSTEM_PKGS[t]['label']} terpasang (exit 0); buka terminal baru bila belum terbaca di PATH.")
         return failed
 
     for t in missing_tools:
         cmd = SYSTEM_PKGS[t][os_key]
         print(f"[BOOTSTRAP_SYS] Menjalankan: {' '.join(cmd)}")
         res = subprocess.run(cmd)
-        if res.returncode != 0 or not has_system_tool(t):
+        if res.returncode != 0:
             failed.append(t)
+        elif not has_system_tool(t):
+            print(f"[BOOTSTRAP_SYS_INFO] {SYSTEM_PKGS[t]['label']} terpasang (exit 0); buka terminal baru agar PATH terbarui.")
     return failed
 
 
@@ -181,7 +185,7 @@ def main() -> int:
     ap.add_argument("--check-only", action="store_true", help="Hanya cek status, jangan install")
     ap.add_argument("--user", action="store_true", help="Pasang paket pip dengan flag --user")
     ap.add_argument("--include-whisper", action="store_true", help="Selalu sertakan faster-whisper meski tier=free")
-    ap.add_argument("--install-system", action="store_true", help="Pasang juga Node.js, FFmpeg, Blender bila kurang (winget/apt/brew)")
+    ap.add_argument("--install-system", action="store_true", help="Pasang software sistem yang kurang (FFmpeg untuk Free; FFmpeg/Node/Blender untuk Pro/both; Blender opt-in via --include-blender di Free)")
     ap.add_argument("--include-blender", action="store_true", help="Sertakan Blender saat cek/install sistem (opsional secara default pada --vps-mode)")
     ap.add_argument("--vps-mode", action="store_true", help="Profil ringan VPS code-only (hanya cek Python, tanpa faster-whisper/Blender)")
     ap.add_argument("--print-guide", action="store_true", help="Cetak panduan instalasi lintas OS (cocok untuk web chat AI)")
@@ -257,6 +261,11 @@ def main() -> int:
                     ok_single = install_py_packages([pkg], use_user=True)
                 if not ok_single:
                     py_failed.append(pkg)
+        # Verifikasi ulang pasca-install agar tidak ada laporan palsu OK
+        for mod, pkg in missing_py:
+            if not is_installed(mod) and pkg not in py_failed:
+                print(f"[BOOTSTRAP_VERIFY_FAIL] Modul '{pkg}' tidak terdeteksi di interpreter: {sys.executable}")
+                py_failed.append(pkg)
 
     sys_failed: list[str] = []
     if missing_sys:

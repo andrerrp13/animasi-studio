@@ -65,7 +65,7 @@ def main() -> int:
         "python_modules": py_mods,
     }
 
-    can_free_2d = report["tools"]["ffmpeg"]["installed"] and py_mods["PIL"]
+    can_free_2d = report["tools"]["ffmpeg"]["installed"] and py_mods["PIL"] and py_mods["numpy"]
     can_remotion = report["tools"]["node"]["installed"] and report["tools"]["ffmpeg"]["installed"]
     can_blender = report["tools"]["blender"]["installed"]
     can_sync = py_mods["faster_whisper"]

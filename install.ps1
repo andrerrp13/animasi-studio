@@ -57,13 +57,13 @@ foreach ($dir in $targetDirs) {
             Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
         # Sesuaikan referensi relatif '../shared/' -> 'shared/' HANYA di salinan ter-install
-        Get-ChildItem -Path $dst -Recurse -File -Include "*.md","*.json" | ForEach-Object {
-            if ($_.FullName -notlike "*\shared\*") {
-                $content = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
-                $updated = $content.Replace("../shared/", "shared/")
-                if ($updated -ne $content) {
-                    [System.IO.File]::WriteAllText($_.FullName, $updated, [System.Text.Encoding]::UTF8)
-                }
+        Get-ChildItem -Path $dst -Recurse -File | Where-Object {
+            ($_.Extension -in @(".md", ".json")) -and ($_.FullName -notlike "*\shared\*")
+        } | ForEach-Object {
+            $content = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+            $updated = $content.Replace("../shared/", "shared/")
+            if ($updated -ne $content) {
+                [System.IO.File]::WriteAllText($_.FullName, $updated, [System.Text.Encoding]::UTF8)
             }
         }
 

@@ -22,7 +22,7 @@ Edisi ini dirancang agar lancar di **Claude Free, Gemini Free, ChatGPT Free, dan
 
 ## Langkah 0 — Cek & Pasang Prasyarat
 
-- **Di agen lokal berterminal (Antigravity, Claude Code, OpenCode CLI/Desktop, Codex, VPS):** jalankan `python ../shared/scripts/check-env.py`. Jika modul Python atau software sistem (`ffmpeg`/`blender`) kurang, jalankan (atau tawarkan dengan izin user) `python ../shared/scripts/bootstrap-deps.py --tier free` (tambah `--install-system` untuk install otomatis Node/FFmpeg/Blender via `winget`/`apt-get`/`brew`, atau `--vps-mode` bila VPS hanya menulis kode).
+- **Di agen lokal berterminal (Antigravity, Claude Code, OpenCode CLI/Desktop, Codex, VPS):** jalankan `python ../shared/scripts/check-env.py`. Jika modul Python atau software sistem kurang, jalankan (atau tawarkan dengan izin user) `python ../shared/scripts/bootstrap-deps.py --tier free` (tambah `--install-system` untuk install otomatis `FFmpeg`, tambah `--include-blender` bila memakai mode 3D Blender via `winget`/`apt-get`/`brew`, atau `--vps-mode` bila VPS hanya menulis kode).
 - **Di web chat AI (tanpa terminal):** tampilkan panduan instalasi singkat sesuai OS user dari [../shared/references/instalasi-prasyarat.md](../shared/references/instalasi-prasyarat.md).
 
 ## Alur Hemat Token (Maks 3 Langkah)

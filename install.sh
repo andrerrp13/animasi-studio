@@ -1,18 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-EDITION="${1:-both}"     # free | pro | both
-TARGET="${2:-claude}"     # claude | codex | agents | opencode | hermes | all
+EDITION="both"          # free | pro | both
+TARGET="claude"         # claude | codex | agents | opencode | hermes | all
 WORKSPACE="$(pwd)"
 SKIP_DEPS=0
 INCLUDE_WHISPER=0
 INSTALL_SYSTEM=0
 VPS_MODE=0
-
-# Argumen ke-3 jika bukan flag adalah path workspace
-if [[ $# -ge 3 && "$3" != --* ]]; then
-  WORKSPACE="$3"
-fi
+POS=()
 
 for arg in "$@"; do
   case "$arg" in
@@ -20,8 +16,14 @@ for arg in "$@"; do
     --include-whisper) INCLUDE_WHISPER=1 ;;
     --install-system) INSTALL_SYSTEM=1 ;;
     --vps-mode) VPS_MODE=1 ;;
+    --*) echo "Flag tidak dikenal: $arg" >&2; exit 1 ;;
+    *) POS+=("$arg") ;;
   esac
 done
+
+if [[ "${#POS[@]}" -ge 1 ]]; then EDITION="${POS[0]}"; fi
+if [[ "${#POS[@]}" -ge 2 ]]; then TARGET="${POS[1]}"; fi
+if [[ "${#POS[@]}" -ge 3 ]]; then WORKSPACE="${POS[2]}"; fi
 
 PLUGIN_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
@@ -53,19 +55,10 @@ esac
 
 PY="$(command -v python3 || command -v python || true)"
 
-for dir in "${TARGETS[@]}"; do
-  mkdir -p "$dir"
-  for ed in "${EDITIONS[@]}"; do
-    dst="$dir/$ed"
-    rm -rf "$dst"
-    cp -R "$PLUGIN_ROOT/$ed" "$dst"
-    cp -R "$PLUGIN_ROOT/shared" "$dst/shared"
-    cp -R "$PLUGIN_ROOT/adapters-sdk" "$dst/adapters-sdk"
-    find "$dst" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
-
-    # Sesuaikan referensi relatif '../shared/' -> 'shared/' HANYA di salinan ter-install
-    if [[ -n "$PY" ]]; then
-      DST_DIR="$dst" "$PY" - <<'PYEOF'
+rewrite_shared_links() {
+  local dst="$1"
+  if [[ -n "$PY" ]]; then
+    DST_DIR="$dst" "$PY" - <<'PYEOF'
 import os
 from pathlib import Path
 dst = Path(os.environ["DST_DIR"])
@@ -78,22 +71,41 @@ for p in dst.rglob("*"):
     if "../shared/" in txt:
         p.write_text(txt.replace("../shared/", "shared/"), encoding="utf-8")
 PYEOF
-    fi
+  else
+    # Fallback POSIX tanpa Python (GNU/BSD compatible dengan file temp)
+    find "$dst" -path "$dst/shared" -prune -o -type f \( -name "*.md" -o -name "*.json" \) -print | while IFS= read -r f; do
+      if grep -q '\.\./shared/' "$f"; then
+        sed 's|\.\./shared/|shared/|g' "$f" > "${f}.tmp" && mv "${f}.tmp" "$f"
+      fi
+    done
+  fi
+}
+
+for dir in "${TARGETS[@]}"; do
+  mkdir -p "$dir"
+  for ed in "${EDITIONS[@]}"; do
+    dst="$dir/$ed"
+    rm -rf "$dst"
+    cp -R "$PLUGIN_ROOT/$ed" "$dst"
+    cp -R "$PLUGIN_ROOT/shared" "$dst/shared"
+    cp -R "$PLUGIN_ROOT/adapters-sdk" "$dst/adapters-sdk"
+    find "$dst" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    rewrite_shared_links "$dst"
     echo "[OK] Installed $ed (portabel + shared/ + adapters-sdk/) -> $dst"
   done
 done
 
-# Cek & install otomatis modul Python bila belum terpasang
+# Cek & install otomatis prasyarat bila belum terpasang
 if [[ "$SKIP_DEPS" -eq 0 ]]; then
   if [[ -n "$PY" ]]; then
     echo ""
-    echo "[DEP] Memeriksa & memasang modul Python yang belum terpasang..."
+    echo "[DEP] Memeriksa & memasang prasyarat yang belum terpasang..."
     EXTRA_ARGS=()
     if [[ "$INCLUDE_WHISPER" -eq 1 ]]; then EXTRA_ARGS+=(--include-whisper); fi
     if [[ "$INSTALL_SYSTEM" -eq 1 ]]; then EXTRA_ARGS+=(--install-system); fi
     if [[ "$VPS_MODE" -eq 1 ]]; then EXTRA_ARGS+=(--vps-mode); fi
     "$PY" "$PLUGIN_ROOT/shared/scripts/bootstrap-deps.py" --tier "$EDITION" "${EXTRA_ARGS[@]}" || \
-      echo "[PERINGATAN] Sebagian modul Python belum berhasil dipasang. Plugin tetap terpasang."
+      echo "[PERINGATAN] Sebagian prasyarat belum otomatis terpasang. Plugin tetap terpasang."
     echo ""
     echo "[ENV] Ringkasan kesiapan alat lokal:"
     "$PY" "$PLUGIN_ROOT/shared/scripts/check-env.py" || true
@@ -105,5 +117,5 @@ else
 fi
 
 echo ""
-echo "Selesai! Opsi marketplace lokal di Claude Code:"
-echo "  claude plugin marketplace add \"$PLUGIN_ROOT\""
+echo "Selesai! Opsi marketplace GitHub di Claude Code:"
+echo "  claude plugin marketplace add andrerrp13/animasi-studio"
