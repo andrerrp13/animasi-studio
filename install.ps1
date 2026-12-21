@@ -5,7 +5,9 @@ param(
     [string]$Target = "claude",
     [string]$Workspace = "",
     [switch]$SkipDeps,
-    [switch]$IncludeWhisper
+    [switch]$IncludeWhisper,
+    [switch]$InstallSystem,
+    [switch]$VpsMode
 )
 
 $ErrorActionPreference = "Stop"
@@ -79,6 +81,8 @@ if (-not $SkipDeps) {
         $bootstrap = Join-Path $PluginRoot "shared\scripts\bootstrap-deps.py"
         $bootArgs = @($bootstrap, "--tier", $Edition)
         if ($IncludeWhisper) { $bootArgs += "--include-whisper" }
+        if ($InstallSystem)  { $bootArgs += "--install-system" }
+        if ($VpsMode)        { $bootArgs += "--vps-mode" }
         & $pyCmd.Source @bootArgs
         if ($LASTEXITCODE -ne 0) {
             Write-Host "[PERINGATAN] Sebagian modul Python belum berhasil dipasang (exit $LASTEXITCODE). Plugin tetap terpasang." -ForegroundColor Yellow

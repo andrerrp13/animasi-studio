@@ -9,6 +9,11 @@ Master orkestrator produksi film & video animasi berbasis kode yang menyatukan *
 
 > **Catatan Folder Referensi:** Semua engine/template asli berada secara *read-only* di `<folder-referensi>/Skill_Animasi_Claude/` (mis. `referensi/Skill_Animasi_Claude/` relatif terhadap workspace proyek; jangan diubah saat produksi, selalu salin ke folder proyek kerja baru).
 
+## 0. Cek & Pasang Prasyarat Otomatis
+
+- **Di agen lokal berterminal (Antigravity, Claude Code, OpenCode CLI/Desktop, Codex, VPS):** jalankan `python ../shared/scripts/check-env.py` di awal sesi. Bila ada prasyarat yang kurang, tawarkan/jalankan `python ../shared/scripts/bootstrap-deps.py --tier pro` (tambah `--install-system` untuk memasang otomatis `Node.js`, `FFmpeg`, & `Blender` via `winget`/`apt-get`/`brew`, atau `--vps-mode` bila VPS hanya menulis kode lalu kirim `.zip` ke lokal).
+- **Di web chat AI (tanpa terminal):** pandu user memasang prasyarat sesuai OS memakai [../shared/references/instalasi-prasyarat.md](../shared/references/instalasi-prasyarat.md).
+
 ## 1. Mode Produksi Terpadu (11 Mode)
 
 | Mode | Ciri Khas | Engine | Default Rasio |

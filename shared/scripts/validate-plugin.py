@@ -161,6 +161,7 @@ def main() -> int:
         "shared/references/vps-to-local-render.md",
         "shared/references/audio-dan-sync.md",
         "shared/references/qa-dan-etika.md",
+        "shared/references/instalasi-prasyarat.md",
         "shared/templates/blender_scene_template.py",
         "shared/scripts/check-env.py",
         "shared/scripts/bootstrap-deps.py",

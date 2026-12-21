@@ -6,6 +6,8 @@ TARGET="${2:-claude}"     # claude | codex | agents | opencode | hermes | all
 WORKSPACE="$(pwd)"
 SKIP_DEPS=0
 INCLUDE_WHISPER=0
+INSTALL_SYSTEM=0
+VPS_MODE=0
 
 # Argumen ke-3 jika bukan flag adalah path workspace
 if [[ $# -ge 3 && "$3" != --* ]]; then
@@ -16,6 +18,8 @@ for arg in "$@"; do
   case "$arg" in
     --skip-deps) SKIP_DEPS=1 ;;
     --include-whisper) INCLUDE_WHISPER=1 ;;
+    --install-system) INSTALL_SYSTEM=1 ;;
+    --vps-mode) VPS_MODE=1 ;;
   esac
 done
 
@@ -86,6 +90,8 @@ if [[ "$SKIP_DEPS" -eq 0 ]]; then
     echo "[DEP] Memeriksa & memasang modul Python yang belum terpasang..."
     EXTRA_ARGS=()
     if [[ "$INCLUDE_WHISPER" -eq 1 ]]; then EXTRA_ARGS+=(--include-whisper); fi
+    if [[ "$INSTALL_SYSTEM" -eq 1 ]]; then EXTRA_ARGS+=(--install-system); fi
+    if [[ "$VPS_MODE" -eq 1 ]]; then EXTRA_ARGS+=(--vps-mode); fi
     "$PY" "$PLUGIN_ROOT/shared/scripts/bootstrap-deps.py" --tier "$EDITION" "${EXTRA_ARGS[@]}" || \
       echo "[PERINGATAN] Sebagian modul Python belum berhasil dipasang. Plugin tetap terpasang."
     echo ""

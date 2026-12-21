@@ -18,15 +18,26 @@ Gabungan lengkap **9 folder referensi** (**10 skill & template** + **2 ekstensi 
 
 ## Quick Start
 
-### 1. Cek Kesiapan Alat, Auto-Install Modul Python & Validasi Suite
+### 1. Cek Kesiapan Alat, Auto-Install Prasyarat & Validasi Suite
 ```powershell
-# Pasang otomatis PIL/Pillow, numpy, scipy, faster-whisper bila belum terpasang
+# Agen lokal (Antigravity, Claude Code, OpenCode CLI/Desktop): cek & pasang modul Python
 python plugins/animasi-studio/shared/scripts/bootstrap-deps.py --tier both
+
+# Sekaligus pasang otomatis Node.js, FFmpeg, dan Blender bila belum ada (winget/apt-get/brew)
+python plugins/animasi-studio/shared/scripts/bootstrap-deps.py --tier both --install-system
+
+# Mode ringan VPS (hanya menulis kode, kirim .zip ke lokal)
+python3 plugins/animasi-studio/shared/scripts/bootstrap-deps.py --vps-mode --check-only
+
+# Panduan instalasi siap salin (cocok untuk web chat AI tanpa terminal)
+python plugins/animasi-studio/shared/scripts/bootstrap-deps.py --print-guide
 
 python plugins/animasi-studio/shared/scripts/check-env.py
 python plugins/animasi-studio/shared/scripts/validate-plugin.py
 ```
-> **Otomatis saat install plugin:** [install.ps1](install.ps1) dan [install.sh](install.sh) otomatis menjalankan `bootstrap-deps.py` (tambahkan `-SkipDeps` / `--skip-deps` untuk melewati), dan setiap bundle VPS → lokal juga menyertakan `bootstrap-deps.py` yang otomatis dijalankan oleh `render-local.ps1` / `render-local.sh`.
+> **Otomatis sesuai lingkungan:**
+> - **Agen lokal berterminal (Antigravity / Claude Code / OpenCode CLI/Desktop):** [install.ps1](install.ps1) & [install.sh](install.sh) otomatis menjalankan `bootstrap-deps.py` (tambahkan `-InstallSystem` / `--install-system` untuk memasang software sistem, `-VpsMode` / `--vps-mode` untuk VPS code-only, atau `-SkipDeps` / `--skip-deps` untuk melewati). Setiap bundle VPS → lokal juga menyertakan `bootstrap-deps.py`.
+> - **Web chat AI (tanpa terminal):** otomatis memandu perintah instalasi sesuai OS user lewat [shared/references/instalasi-prasyarat.md](shared/references/instalasi-prasyarat.md).
 
 ### 2. Pasang ke Claude Code (1 Marketplace Pribadi — Free atau Pro Terpisah)
 ```powershell

@@ -20,6 +20,11 @@ Edisi ini dirancang agar lancar di **Claude Free, Gemini Free, ChatGPT Free, dan
 
 > Butuh fitur berat (**99 gaya Lemo-Opuscar, Arsip Noir Remotion penuh, 3D Stickman 2K, RobMotion 60fps, Teknika 3D Cutaway, Blender MCP live, atau Fresh-Critic Subagent**)? Gunakan **`animasi-studio-pro`**.
 
+## Langkah 0 — Cek & Pasang Prasyarat
+
+- **Di agen lokal berterminal (Antigravity, Claude Code, OpenCode CLI/Desktop, Codex, VPS):** jalankan `python ../shared/scripts/check-env.py`. Jika modul Python atau software sistem (`ffmpeg`/`blender`) kurang, jalankan (atau tawarkan dengan izin user) `python ../shared/scripts/bootstrap-deps.py --tier free` (tambah `--install-system` untuk install otomatis Node/FFmpeg/Blender via `winget`/`apt-get`/`brew`, atau `--vps-mode` bila VPS hanya menulis kode).
+- **Di web chat AI (tanpa terminal):** tampilkan panduan instalasi singkat sesuai OS user dari [../shared/references/instalasi-prasyarat.md](../shared/references/instalasi-prasyarat.md).
+
 ## Alur Hemat Token (Maks 3 Langkah)
 
 1. **Tanyakan sekali saja** (hanya yang belum jelas, rekomendasi di awal):
