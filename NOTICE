@@ -1,0 +1,43 @@
+Animasi Studio Unified Marketplace
+Maintained by Andre Revaldy (andrerevaldy@gmail.com)
+
+Original orchestration scripts, manifests, schemas, installers, VPS bundler,
+and multi-LLM CLI runner in this repository are licensed under the MIT License
+(see LICENSE).
+
+This repository references and attributes the following third-party works,
+which remain under their own respective licenses and are NOT relicensed here:
+
+1. Lemo-Opuscar by Lemomo (LemoLab / SecondFirst Pty Ltd)
+   https://github.com/lemomo-ai/lemo-opuscar
+   - Code: MIT License
+   - Docs: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+   - Demo films & pictures: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+   - Contributed styles:
+     * Memphis Diorama by EianLu, in Lemo-Opuscar by Lemomo (LemoLab)
+     * Crayon World 3D by 2nd1st, in Lemo-Opuscar by Lemomo (LemoLab)
+   - Commercial use of Lemo-Opuscar docs requires a licence from lemomo.studio@gmail.com.
+
+2. anidoodle
+   Copyright 2026 Alex Greenshpun (10x Company)
+   https://github.com/alexgreensh/anidoodle
+   - Licensed under the Apache License, Version 2.0
+   - Optional sound pack third-party credits: VCSL (CC0) and OpenAIR,
+     Audio Lab, University of York (CC BY 4.0,
+     https://www.openair.hosted.york.ac.uk/).
+
+3. RobMotion by Ridwan Tamami
+   - Original skill code owned by Ridwan Tamami.
+   - Remotion (remotion.dev/license), Three.js / R3F (MIT),
+     Plus Jakarta Sans (SIL OFL 1.1).
+
+4. Motion Graphics by Nalarka & Talking Head Prompt Template
+   - Original reference material owned by Nalarka.
+
+5. Rid Animations, Stikman Cerita, Documentary (Arsip Noir),
+   3D Stickman, and Teknika 3D
+   - Original authors retain all rights to their respective reference packages.
+   - Historical map boundaries credit: historical-basemaps by A. Ourednik.
+   - Archive photographs require per-file attribution from Wikimedia Commons.
+
+See CREDITS.md for the full attribution table and usage notes.

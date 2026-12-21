@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://animasi-studio.local/schemas/project.schema.json",
+  "title": "Animasi Studio Unified Project",
+  "type": "object",
+  "required": ["project_id", "title", "tier", "mode", "engine", "format", "render_target"],
+  "properties": {
+    "project_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-_]{1,63}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "default": "id" },
+    "tier": { "type": "string", "enum": ["free", "pro"] },
+    "provider": { "type": "string", "enum": ["claude", "gemini", "gpt", "deepseek", "multi"] },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "rid-2d-flat",
+        "stikman-2d-sinematik",
+        "motion-explainer",
+        "talking-head-prompt",
+        "anidoodle-32",
+        "anidoodle-32-lite",
+        "lemo-99",
+        "documentary-noir",
+        "3d-stickman",
+        "robmotion-3d",
+        "teknika-3d",
+        "blender-3d",
+        "blender-3d-bpy"
+      ]
+    },
+    "style_id": { "type": "string", "description": "Optional style slug (anidoodle/lemo/look palette)." },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "python_pillow",
+        "html_canvas_offline",
+        "playwright_canvas",
+        "remotion_2d",
+        "remotion_three_r3f",
+        "blender_bpy",
+        "blender_mcp",
+        "hybrid_blender_remotion",
+        "prompt_only"
+      ]
+    },
+    "format": {
+      "type": "object",
+      "required": ["aspect", "width", "height", "fps"],
+      "properties": {
+        "aspect": { "type": "string", "enum": ["9:16", "16:9", "1:1", "4:5", "custom"] },
+        "width": { "type": "integer", "minimum": 240, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 240, "maximum": 4096 },
+        "fps": { "type": "integer", "enum": [24, 25, 30, 60] },
+        "duration_sec": { "type": "number", "minimum": 1 },
+        "scale": { "type": "number", "default": 1.0 }
+      }
+    },
+    "render_target": {
+      "type": "string",
+      "enum": ["local", "vps_pack_to_local"],
+      "default": "local"
+    },
+    "blender": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "mode": { "type": "string", "enum": ["bpy_headless", "mcp_live", "composite_remotion"] },
+        "render_engine": { "type": "string", "enum": ["BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "CYCLES"], "default": "BLENDER_EEVEE_NEXT" },
+        "samples": { "type": "integer", "minimum": 1, "maximum": 256, "default": 32 },
+        "output_plates_dir": { "type": "string", "default": "media/blender_3d/renders" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["user_vo", "tts", "silent_draft", "none"], "default": "user_vo" },
+        "vo_path": { "type": ["string", "null"] },
+        "script_path": { "type": ["string", "null"] },
+        "music_mode": { "type": "string", "enum": ["code_score", "user_track", "none"], "default": "code_score" },
+        "target_lufs": { "type": "number", "default": -14.0 }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "narration", "visual"],
+        "properties": {
+          "id": { "type": "string" },
+          "t_start": { "type": "number" },
+          "t_end": { "type": "number" },
+          "trigger_phrase": { "type": "string" },
+          "narration": { "type": "string" },
+          "visual": { "type": "string" },
+          "camera": { "type": "string" },
+          "emotion": { "type": "string" },
+          "sfx_cue": { "type": "string" },
+          "broll_or_plate": { "type": "string" }
+        }
+      }
+    }
+  }
+}

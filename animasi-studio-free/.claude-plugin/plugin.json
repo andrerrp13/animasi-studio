@@ -1,0 +1,9 @@
+{
+  "name": "animasi-studio-free",
+  "displayName": "Animasi Studio Free",
+  "version": "1.0.0",
+  "description": "Edisi FREE (hemat token, tanpa MCP/plugin berbayar): 2D kartun edukasi, stikman cerita sinematik, motion explainer Nalarka, HTML5 Canvas offline, template talking head, skrip Blender bpy gratis, dan paket kode VPS -> render lokal.",
+  "license": "Apache-2.0",
+  "skills": ["./"],
+  "keywords": ["animation", "free", "2d", "stickman", "explainer", "blender", "vps", "multi-llm"]
+}

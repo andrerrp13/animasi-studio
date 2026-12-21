@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Build & bundle artifacts
+*.zip
+out/
+dist/
+node_modules/
+.venv/
+venv/
+.cache/
+.remotion/
+tmp/
+
+# Local machine review logs (may contain local paths)
+REVIEW-CLAUDE-SYNCERA*.md
+
+# OS files
+.DS_Store
+Thumbs.db

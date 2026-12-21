@@ -1,0 +1,24 @@
+{
+  "name": "animasi-studio",
+  "owner": {
+    "name": "Andre Revaldy",
+    "email": "andrerevaldy@gmail.com"
+  },
+  "metadata": {
+    "description": "Marketplace pribadi terpadu (Free & Pro) untuk animasi berbasis kode, opsi 3D Blender, alur VPS -> render lokal, dan dukungan Claude, Gemini, GPT, DeepSeek. Kredit lengkap pihak ketiga (Lemo-Opuscar by Lemomo/LemoLab, anidoodle by Alex Greenshpun, RobMotion by Ridwan Tamami, Nalarka, dll.) tercantum di CREDITS.md dan NOTICE.",
+    "license": "MIT (wrapper) AND third-party terms (see NOTICE and CREDITS.md)",
+    "credits": "./CREDITS.md"
+  },
+  "plugins": [
+    {
+      "name": "animasi-studio-free",
+      "source": "./animasi-studio-free",
+      "description": "Edisi FREE (hemat token, tanpa plugin/MCP berbayar): 2D kartun edukasi, stikman cerita sinematik, motion explainer Nalarka, template talking head, HTML5 Canvas offline, skrip Blender bpy gratis, & ekspor render lokal."
+    },
+    {
+      "name": "animasi-studio-pro",
+      "source": "./animasi-studio-pro",
+      "description": "Edisi PRO / BERBAYAR (orkestrator fitur penuh): 9 folder referensi / 10 skill & template (termasuk kredit ke Lemo-Opuscar 99 gaya, anidoodle 32 gaya, Arsip Noir documentary, 3d-stickman, robmotion-3d, teknika-3d, rid, stikman, Nalarka) + Blender 3D (MCP live & bpy) + subagent critic QA + VPS-to-local render bridge."
+    }
+  ]
+}

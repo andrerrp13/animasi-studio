@@ -1,0 +1,17 @@
+{
+  "name": "animasi-studio-pro",
+  "version": "1.0.0",
+  "description": "Edisi PRO lintas AI (Claude Pro/API, Gemini Pro/CLI, GPT/Codex, DeepSeek V3/R1) dengan seluruh 11 mode animasi 2D/3D, Blender MCP/bpy, dan VPS-to-local render.",
+  "skills": "./",
+  "interface": {
+    "displayName": "Animasi Studio Pro",
+    "shortDescription": "Studio animasi 2D/3D lengkap (11 mode + Blender + VPS render).",
+    "category": "Creativity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Buat film dokumenter Arsip Noir 90 detik dari VO dan naskah saya.",
+      "Buat explainer 3D cutaway bendungan pakai teknika-3d atau Blender, pilih yang paling realistis.",
+      "Tulis kode animasi 3D stickman di VPS lalu kemas jadi bundle zip siap render lokal."
+    ]
+  }
+}

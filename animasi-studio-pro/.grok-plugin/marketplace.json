@@ -1,0 +1,10 @@
+{
+  "name": "animasi-studio-pro-grok",
+  "plugins": [
+    {
+      "name": "animasi-studio-pro",
+      "source": "./",
+      "description": "Unified 2D/3D animation studio plugin (Pro edition) with Blender 3D and VPS-to-local rendering."
+    }
+  ]
+}

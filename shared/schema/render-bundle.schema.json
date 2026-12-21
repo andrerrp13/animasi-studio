@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://animasi-studio.local/schemas/render-bundle.schema.json",
+  "title": "Animasi Studio VPS-to-Local Render Bundle Manifest",
+  "type": "object",
+  "required": ["bundle_version", "project_name", "engine", "created_at", "files", "render_steps"],
+  "properties": {
+    "bundle_version": { "type": "string", "const": "1.0.0" },
+    "project_name": { "type": "string" },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "python_pillow",
+        "html_canvas_offline",
+        "playwright_canvas",
+        "remotion_2d",
+        "remotion_three_r3f",
+        "blender_bpy",
+        "hybrid_blender_remotion"
+      ]
+    },
+    "source_host": { "type": "string" },
+    "created_at": { "type": "string" },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "node": { "type": "boolean" },
+        "python": { "type": "boolean" },
+        "ffmpeg": { "type": "boolean" },
+        "blender": { "type": "boolean" },
+        "gpu_recommended": { "type": "boolean" }
+      }
+    },
+    "render_steps": {
+      "type": "object",
+      "properties": {
+        "windows": { "type": "array", "items": { "type": "string" } },
+        "unix": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "output_expectation": {
+      "type": "object",
+      "properties": {
+        "output_dir": { "type": "string" },
+        "target_fps": { "type": "integer" },
+        "resolution": { "type": "string" },
+        "target_lufs": { "type": "number" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "size", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "size": { "type": "integer" },
+          "sha256": { "type": "string" }
+        }
+      }
+    }
+  }
+}

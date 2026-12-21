@@ -1,0 +1,17 @@
+{
+  "name": "animasi-studio-free",
+  "version": "1.0.0",
+  "description": "Edisi FREE lintas AI (Claude Free, Gemini, GPT, DeepSeek) untuk video animasi 2D, explainer, HTML offline, dan skrip Blender bpy.",
+  "skills": "./",
+  "interface": {
+    "displayName": "Animasi Studio Free",
+    "shortDescription": "Skill animasi 2D/explainer/bpy hemat token untuk semua AI gratis.",
+    "category": "Creativity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Buat video edukasi 2D kartun 60 detik tentang cara kerja bunga bank.",
+      "Buat skrip Blender bpy untuk animasi produk 3D turntable siap render lokal.",
+      "Tulis HTML5 Canvas explainer offline tentang siklus air yang bisa dibuka langsung."
+    ]
+  }
+}

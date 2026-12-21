@@ -1,0 +1,14 @@
+{
+  "name": "animasi-studio-pro",
+  "displayName": "Animasi Studio Pro",
+  "version": "1.0.0",
+  "description": "Edisi PRO / BERBAYAR: gabungan penuh seluruh 9 folder referensi (10 skill & template + 2 ekstensi: 32 anidoodle, 99 lemo-opuscar, Arsip Noir documentary, 3d-stickman 2K, robmotion-3d 60fps, teknika-3d cutaway, rid-animations, stikman-cerita, Nalarka, talking head) + Blender 3D (MCP live & bpy) + fresh-critic subagent QA + VPS-to-local render bridge. Mendukung Claude Pro/API, Gemini, GPT/Codex, dan DeepSeek.",
+  "license": "Apache-2.0 AND MIT",
+  "skills": ["./"],
+  "commands": [
+    "./commands/animasi.md",
+    "./commands/animasi-3d.md",
+    "./commands/animasi-vps.md"
+  ],
+  "keywords": ["animation", "pro", "remotion", "threejs", "blender", "mcp", "lemo-opuscar", "anidoodle", "documentary", "vps", "multi-llm"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "animasi-studio-free",
+  "version": "1.0.0",
+  "tier": "free",
+  "requires_paid_claude": false,
+  "requires_mcp": false,
+  "requires_subagents": false,
+  "providers": ["claude", "gemini", "gpt", "deepseek"],
+  "modes": [
+    "rid-2d-flat",
+    "stikman-2d-sinematik",
+    "motion-explainer",
+    "talking-head-prompt",
+    "anidoodle-32-lite",
+    "blender-3d-bpy"
+  ],
+  "render_targets": ["local", "vps_pack_to_local"],
+  "entry_skill": "SKILL.md",
+  "portable_prompt": "PROMPT-PORTABEL.md",
+  "shared_refs": "../shared/references"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "animasi-studio-pro",
+  "version": "1.0.0",
+  "tier": "pro",
+  "requires_pro_or_api": true,
+  "requires_mcp": false,
+  "optional_mcp": ["blender"],
+  "requires_subagents": false,
+  "optional_subagents": ["fresh-critic"],
+  "providers": ["claude", "gemini", "gpt", "deepseek"],
+  "modes": [
+    "rid-2d-flat",
+    "stikman-2d-sinematik",
+    "motion-explainer",
+    "talking-head-prompt",
+    "anidoodle-32",
+    "lemo-99",
+    "documentary-noir",
+    "3d-stickman",
+    "robmotion-3d",
+    "teknika-3d",
+    "blender-3d"
+  ],
+  "render_targets": ["local", "vps_pack_to_local"],
+  "entry_skill": "SKILL.md",
+  "commands": [
+    "./commands/animasi.md",
+    "./commands/animasi-3d.md",
+    "./commands/animasi-vps.md"
+  ],
+  "shared_refs": "../shared/references"
+}
